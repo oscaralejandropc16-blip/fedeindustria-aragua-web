@@ -10,9 +10,18 @@ export async function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl
 
-  // Trampa para bots y escáneres: cualquier acceso a /admin devuelve 404 estricto
-  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-    return new NextResponse('404 Not Found', { status: 404 })
+  // Evitar invocar Supabase Auth si no existe cookie de sesión
+  const hasAuthCookie = request.cookies
+    .getAll()
+    .some((cookie) => cookie.name.startsWith('sb-') && cookie.name.includes('auth-token'))
+
+  if (!hasAuthCookie) {
+    if (pathname.startsWith('/panel-privado/dashboard')) {
+      const loginUrl = request.nextUrl.clone()
+      loginUrl.pathname = '/panel-privado/login'
+      return NextResponse.redirect(loginUrl)
+    }
+    return response
   }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -62,5 +71,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/admin', '/panel-privado/:path*', '/panel-privado'],
+  matcher: ['/panel-privado/:path*', '/panel-privado'],
 }

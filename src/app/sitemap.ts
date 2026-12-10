@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { createClient } from '@supabase/supabase-js'
 
-export const revalidate = 3600 // Revalidar sitemap cada hora
+export const revalidate = 43200 // Revalidar sitemap cada 12 horas
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.fedeindustriaragua.org.ve'

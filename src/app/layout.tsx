@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import Link from "next/link";
-import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
+import { getCachedSiteConfig } from "@/lib/site-data";
 import "./globals.css";
 
 // Utilizamos Inter como fuente principal, es la más profesional y limpia para UI corporativa.
@@ -168,11 +167,13 @@ const jsonLd = {
   ]
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const siteConfig = await getCachedSiteConfig();
+
   return (
     <html lang="es" className="scroll-smooth antialiased">
       <head>
@@ -185,7 +186,7 @@ export default function RootLayout({
       <body className={`${inter.className} min-h-screen flex flex-col bg-[#F8FAFC] text-slate-900`}>
         
         {/* Navbar Flotante Ultra-Moderno con estado responsivo */}
-        <Navbar />
+        <Navbar initialLogoUrl={siteConfig.logo_url} />
 
         {/* Contenido Principal */}
         <main className="flex-1 flex flex-col">
@@ -193,7 +194,10 @@ export default function RootLayout({
         </main>
 
         {/* Footer Institucional Rediseñado */}
-        <Footer />
+        <Footer
+          initialLogoUrl={siteConfig.logo_url}
+          initialContactData={siteConfig.contactData}
+        />
         <ScrollToTop />
       </body>
     </html>

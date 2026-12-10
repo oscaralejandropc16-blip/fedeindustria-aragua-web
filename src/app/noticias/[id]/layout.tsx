@@ -1,34 +1,18 @@
-import type { Metadata, ResolvingMetadata } from 'next'
-import { createClient } from '@supabase/supabase-js'
+import type { Metadata } from 'next'
+import { getNoticiaById } from '@/lib/site-data'
 
-type Props = {
+export async function generateMetadata({
+  params,
+}: {
   params: Promise<{ id: string }>
-  children: React.ReactNode
-}
-
-export async function generateMetadata(
-  { params }: { params: Promise<{ id: string }> },
-  parent: ResolvingMetadata
-): Promise<Metadata> {
-  const resolvedParams = await params
-  const id = resolvedParams?.id
-  
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  
-  if (!supabaseUrl || !supabaseKey || !id) {
-    return {
-      title: 'Noticia | Fedeindustria Aragua',
-    }
+}): Promise<Metadata> {
+  const { id } = await params
+  if (!id) {
+    return { title: 'Noticia | Fedeindustria Aragua' }
   }
 
   try {
-    const supabase = createClient(supabaseUrl, supabaseKey)
-    const { data: noticia } = await supabase
-      .from('noticias')
-      .select('titulo, resumen, imagen_url')
-      .eq('id', id)
-      .single()
+    const noticia = await getNoticiaById(id)
 
     if (!noticia) {
       return {

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import { createClient } from '@/utils/supabase/server'
+import { createPublicClient } from '@/utils/supabase/public'
 import DirectorioClient from '@/components/DirectorioClient'
 
-export const revalidate = 60
+export const revalidate = 43200
 
 export const metadata: Metadata = {
   title: 'Directorio de Empresas Afiliadas',
@@ -27,7 +27,8 @@ export const metadata: Metadata = {
 }
 
 export default async function DirectorioPage() {
-  const supabase = await createClient()
+  const supabase = createPublicClient()
+  if (!supabase) return <DirectorioClient empresasIniciales={[]} />
 
   // Proyección de columnas estrictamente necesarias
   const { data: empresas } = await supabase

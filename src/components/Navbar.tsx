@@ -1,26 +1,14 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { createClient } from "@/utils/supabase/client"
 import BrandLogo from "@/components/BrandLogo"
 
-export default function Navbar() {
+export default function Navbar({ initialLogoUrl = "/logo.png" }: { initialLogoUrl?: string }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [logoUrl, setLogoUrl] = useState("/logo.png")
   const pathname = usePathname()
-
-  useEffect(() => {
-    const fetchLogo = async () => {
-      const supabase = createClient()
-      const { data } = await supabase.from('configuracion_home').select('logo_url').eq('id', 1).single()
-      if (data && data.logo_url) {
-        setLogoUrl(data.logo_url)
-      }
-    }
-    fetchLogo()
-  }, [])
+  const logoUrl = initialLogoUrl || "/logo.png"
 
   // Evitar mostrar el navbar en las rutas de admin o panel privado para que no estorbe el dashboard
   if (pathname?.startsWith('/admin') || pathname?.startsWith('/panel-privado')) {
@@ -30,10 +18,10 @@ export default function Navbar() {
   return (
     <div className="relative mt-6 z-50 flex justify-center px-4 pointer-events-none mb-6">
       <header className="w-full max-w-7xl bg-white/70 backdrop-blur-xl border border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-3xl min-h-[6rem] px-4 md:px-8 py-4 flex flex-col justify-center pointer-events-auto transition-all">
-        
+
         <div className="flex items-center justify-between w-full h-full">
           {/* Logo Oficial Extra Grande (Edición Navideña) */}
-          <Link href="/" className="flex items-center group" onClick={() => setIsMobileMenuOpen(false)}>
+          <Link href="/" prefetch={false} className="flex items-center group" onClick={() => setIsMobileMenuOpen(false)}>
             <BrandLogo
               src={logoUrl}
               alt="Fedeindustria Aragua"
@@ -50,23 +38,23 @@ export default function Navbar() {
 
           {/* Enlaces de Navegación Centrados (Desktop) */}
           <nav className="hidden md:flex items-center gap-8">
-            <Link href="/" className="text-[15px] font-bold text-slate-600 hover:text-[#002b7f] transition-colors relative group">
+            <Link href="/" prefetch={false} className="text-[15px] font-bold text-slate-600 hover:text-[#002b7f] transition-colors relative group">
               Inicio
               <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-[#002b7f] group-hover:w-full transition-all duration-300"></span>
             </Link>
-            <Link href="/nosotros" className="text-[15px] font-bold text-slate-600 hover:text-[#002b7f] transition-colors relative group">
+            <Link href="/nosotros" prefetch={false} className="text-[15px] font-bold text-slate-600 hover:text-[#002b7f] transition-colors relative group">
               Nosotros
               <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-[#002b7f] group-hover:w-full transition-all duration-300"></span>
             </Link>
-            <Link href="/directorio" className="text-[15px] font-bold text-slate-600 hover:text-[#002b7f] transition-colors relative group">
+            <Link href="/directorio" prefetch={false} className="text-[15px] font-bold text-slate-600 hover:text-[#002b7f] transition-colors relative group">
               Directorio
               <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-[#002b7f] group-hover:w-full transition-all duration-300"></span>
             </Link>
-            <Link href="/eventos" className="text-[15px] font-bold text-slate-600 hover:text-[#002b7f] transition-colors relative group">
+            <Link href="/eventos" prefetch={false} className="text-[15px] font-bold text-slate-600 hover:text-[#002b7f] transition-colors relative group">
               Eventos
               <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-[#002b7f] group-hover:w-full transition-all duration-300"></span>
             </Link>
-            <Link href="/noticias" className="text-[15px] font-bold text-slate-600 hover:text-[#002b7f] transition-colors relative group">
+            <Link href="/noticias" prefetch={false} className="text-[15px] font-bold text-slate-600 hover:text-[#002b7f] transition-colors relative group">
               Noticias
               <span className="absolute -bottom-1.5 left-0 w-0 h-0.5 bg-[#002b7f] group-hover:w-full transition-all duration-300"></span>
             </Link>
@@ -74,13 +62,13 @@ export default function Navbar() {
 
           {/* Call to Action (CTA) (Desktop) */}
           <div className="hidden md:block">
-            <Link href="/contacto" className="text-[15px] font-bold bg-[#002b7f] text-white px-8 py-3.5 rounded-full hover:bg-blue-900 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 inline-flex items-center gap-2">
+            <Link href="/contacto" prefetch={false} className="text-[15px] font-bold bg-[#002b7f] text-white px-8 py-3.5 rounded-full hover:bg-blue-900 transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 inline-flex items-center gap-2">
               Afiliar mi Empresa
             </Link>
           </div>
 
           {/* Mobile Menu Button */}
-          <button 
+          <button
             className="md:hidden p-2 text-[#002b7f] bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
@@ -99,44 +87,50 @@ export default function Navbar() {
         {/* Mobile Menu Dropdown */}
         {isMobileMenuOpen && (
           <nav className="md:hidden pt-6 pb-4 flex flex-col gap-4 border-t border-slate-100 mt-4 animate-in slide-in-from-top-4 fade-in duration-200">
-            <Link 
-              href="/" 
+            <Link
+              href="/"
+              prefetch={false}
               className="text-lg font-bold text-slate-700 hover:text-[#002b7f] active:text-[#002b7f] px-4 py-3 rounded-xl hover:bg-slate-50 active:bg-blue-50 active:scale-95 transition-all"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Inicio
             </Link>
-            <Link 
-              href="/nosotros" 
+            <Link
+              href="/nosotros"
+              prefetch={false}
               className="text-lg font-bold text-slate-700 hover:text-[#002b7f] active:text-[#002b7f] px-4 py-3 rounded-xl hover:bg-slate-50 active:bg-blue-50 active:scale-95 transition-all"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Nosotros
             </Link>
-            <Link 
-              href="/directorio" 
+            <Link
+              href="/directorio"
+              prefetch={false}
               className="text-lg font-bold text-slate-700 hover:text-[#002b7f] active:text-[#002b7f] px-4 py-3 rounded-xl hover:bg-slate-50 active:bg-blue-50 active:scale-95 transition-all"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Directorio
             </Link>
-            <Link 
-              href="/eventos" 
+            <Link
+              href="/eventos"
+              prefetch={false}
               className="text-lg font-bold text-slate-700 hover:text-[#002b7f] active:text-[#002b7f] px-4 py-3 rounded-xl hover:bg-slate-50 active:bg-blue-50 active:scale-95 transition-all"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Eventos
             </Link>
-            <Link 
-              href="/noticias" 
+            <Link
+              href="/noticias"
+              prefetch={false}
               className="text-lg font-bold text-slate-700 hover:text-[#002b7f] active:text-[#002b7f] px-4 py-3 rounded-xl hover:bg-slate-50 active:bg-blue-50 active:scale-95 transition-all"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Noticias
             </Link>
             <div className="pt-4 mt-2 border-t border-slate-100">
-              <Link 
-                href="/contacto" 
+              <Link
+                href="/contacto"
+                prefetch={false}
                 className="block text-center text-[15px] font-bold bg-[#002b7f] text-white px-8 py-3.5 rounded-xl hover:bg-blue-900 transition-all shadow-md"
                 onClick={() => setIsMobileMenuOpen(false)}
               >

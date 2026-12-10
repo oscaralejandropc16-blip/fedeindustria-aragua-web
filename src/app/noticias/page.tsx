@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import { createClient } from '@/utils/supabase/server'
+import { createPublicClient } from '@/utils/supabase/public'
 import NoticiasClient from '@/components/NoticiasClient'
 
-export const revalidate = 60
+export const revalidate = 43200
 
 export const metadata: Metadata = {
   title: 'Noticias y Actualidad Industrial',
@@ -25,7 +25,8 @@ export const metadata: Metadata = {
 }
 
 export default async function TodasLasNoticiasPage() {
-  const supabase = await createClient()
+  const supabase = createPublicClient()
+  if (!supabase) return <NoticiasClient noticias={[]} />
 
   const { data: noticias } = await supabase
     .from('noticias')

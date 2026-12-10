@@ -71,6 +71,7 @@ export default function HomeClient({ configHome, empresas, eventos, noticias, al
           >
             <Link 
               href="/directorio" 
+              prefetch={false}
               className="w-full sm:w-auto h-13 sm:h-14 px-8 rounded-full bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-base flex items-center justify-center gap-2.5 transition-all duration-300 shadow-[0_0_30px_rgba(37,99,235,0.4)] hover:shadow-[0_0_40px_rgba(6,182,212,0.6)] hover:-translate-y-0.5 active:translate-y-0 group"
             >
               Explorar Ecosistema 
@@ -78,6 +79,7 @@ export default function HomeClient({ configHome, empresas, eventos, noticias, al
             </Link>
             <Link 
               href="/nosotros" 
+              prefetch={false}
               className="w-full sm:w-auto h-13 sm:h-14 px-8 rounded-full bg-white/[0.08] hover:bg-white/[0.16] active:bg-white/[0.22] backdrop-blur-xl text-white border border-white/20 hover:border-white/40 font-semibold text-base flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5"
             >
               Conocer a la Junta
@@ -180,7 +182,7 @@ export default function HomeClient({ configHome, empresas, eventos, noticias, al
               <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">Sala de Prensa</h2>
               <p className="mt-4 text-lg md:text-xl text-slate-500 font-medium">Mantente al día con nuestros anuncios institucionales y de aliados.</p>
             </motion.div>
-            <Link href="/noticias" className="hidden text-[#002b7f] font-bold hover:text-blue-900 md:flex items-center gap-1 transition-colors">
+            <Link href="/noticias" prefetch={false} className="hidden text-[#002b7f] font-bold hover:text-blue-900 md:flex items-center gap-1 transition-colors">
               Ver todas las noticias <ChevronRightIcon className="w-4 h-4" />
             </Link>
           </div>
@@ -220,7 +222,7 @@ export default function HomeClient({ configHome, empresas, eventos, noticias, al
                       {noticia.resumen}
                     </p>
                     <div className="mt-auto pt-6 border-t border-slate-50">
-                      <Link href={`/noticias/${noticia.id}`} className="text-[#002b7f] font-bold flex items-center gap-2 group/btn text-sm hover:text-blue-900 transition-colors inline-flex">
+                      <Link href={`/noticias/${noticia.id}`} prefetch={false} className="text-[#002b7f] font-bold flex items-center gap-2 group/btn text-sm hover:text-blue-900 transition-colors inline-flex">
                         Leer artículo completo <ArrowRightIcon className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
                       </Link>
                     </div>
@@ -234,6 +236,7 @@ export default function HomeClient({ configHome, empresas, eventos, noticias, al
           <div className="mt-10 text-center md:hidden">
             <Link 
               href="/noticias" 
+              prefetch={false}
               className="inline-flex items-center justify-center gap-2 w-full py-4 px-6 rounded-2xl bg-blue-50 text-[#002b7f] font-bold hover:bg-blue-100 transition-colors shadow-sm"
             >
               Ver todas las noticias <ChevronRightIcon className="w-4 h-4" />
@@ -269,7 +272,7 @@ export default function HomeClient({ configHome, empresas, eventos, noticias, al
                   <div className="p-2 bg-blue-500/10 rounded-lg border border-blue-500/20"><BuildingIcon className="w-5 h-5 text-blue-400" /></div>
                   Nuevas Incorporaciones
                 </h3>
-                <Link href="/directorio" className="group text-sm text-blue-400 font-bold flex items-center gap-1">
+                <Link href="/directorio" prefetch={false} className="group text-sm text-blue-400 font-bold flex items-center gap-1">
                   Ver directorio <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -277,7 +280,7 @@ export default function HomeClient({ configHome, empresas, eventos, noticias, al
                 {empresas.length === 0 ? (
                   <div className="h-48 rounded-3xl border border-dashed border-white/10 flex items-center justify-center text-slate-500 font-medium">Aún no hay empresas.</div>
                 ) : empresas.map((empresa: any, index: number) => (
-                  <Link href="/directorio" key={empresa.id} className="block outline-none">
+                  <Link href="/directorio" prefetch={false} key={empresa.id} className="block outline-none">
                     <motion.div 
                       initial={{ opacity: 0, x: -20 }} 
                       whileInView={{ opacity: 1, x: 0 }} 
@@ -310,7 +313,7 @@ export default function HomeClient({ configHome, empresas, eventos, noticias, al
                   <div className="p-2 bg-emerald-500/10 rounded-lg border border-emerald-500/20"><CalendarIcon className="w-5 h-5 text-emerald-400" /></div>
                   Agenda Oficial
                 </h3>
-                <Link href="/eventos" className="group text-sm text-emerald-400 font-bold flex items-center gap-1">
+                <Link href="/eventos" prefetch={false} className="group text-sm text-emerald-400 font-bold flex items-center gap-1">
                   Calendario <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -320,7 +323,7 @@ export default function HomeClient({ configHome, empresas, eventos, noticias, al
                     <p className="text-slate-400 font-medium">No hay eventos próximos agendados.</p>
                   </div>
                 ) : eventos.map((evento: any, index: number) => (
-                  <Link href="/eventos" key={evento.id} className="block group outline-none">
+                  <Link href="/eventos" prefetch={false} key={evento.id} className="block group outline-none">
                     <motion.div 
                       initial={{ opacity: 0, x: 20 }} 
                       whileInView={{ opacity: 1, x: 0 }} 

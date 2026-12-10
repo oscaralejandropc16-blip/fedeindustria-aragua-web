@@ -1,42 +1,23 @@
 "use client"
 
-import { useState, useEffect } from "react"
 import Link from "next/link"
 import { MapPinIcon, PhoneIcon, MailIcon } from "lucide-react"
 import { usePathname } from "next/navigation"
-import { createClient } from "@/utils/supabase/client"
 import BrandLogo from "@/components/BrandLogo"
+import { DEFAULT_CONTACT_DATA, type ContactData } from "@/lib/site-data"
 
-export default function Footer() {
-  const [logoUrl, setLogoUrl] = useState("/logo.png")
-  const [contactData, setContactData] = useState<any>({
-    telefono_1: '0242-6888183',
-    telefono_2: '0424-5401990',
-    telefono_3: '0414-4677830',
-    email_1: 'fedeindustriaregistroaragua@gmail.com',
-    email_2: 'fedeindustriaaragua@gmail.com',
-    direccion: 'Av. Las Delicias, Centro Empresarial, Piso 3. Maracay, Edo. Aragua.'
-  })
+interface FooterProps {
+  initialLogoUrl?: string
+  initialContactData?: ContactData
+}
+
+export default function Footer({
+  initialLogoUrl = "/logo.png",
+  initialContactData = DEFAULT_CONTACT_DATA,
+}: FooterProps) {
   const pathname = usePathname()
-
-  useEffect(() => {
-    const fetchLogo = async () => {
-      const supabase = createClient()
-      const { data } = await supabase.from('configuracion_home').select('*').eq('id', 1).single()
-      if (data) {
-        if (data.logo_url) setLogoUrl(data.logo_url)
-        setContactData({
-          telefono_1: data.telefono_1 ?? '0242-6888183',
-          telefono_2: data.telefono_2 ?? '0424-5401990',
-          telefono_3: data.telefono_3 ?? '0414-4677830',
-          email_1: data.email_1 ?? 'fedeindustriaregistroaragua@gmail.com',
-          email_2: data.email_2 ?? 'fedeindustriaaragua@gmail.com',
-          direccion: data.direccion ?? 'Av. Las Delicias, Centro Empresarial, Piso 3. Maracay, Edo. Aragua.'
-        })
-      }
-    }
-    fetchLogo()
-  }, [])
+  const logoUrl = initialLogoUrl || "/logo.png"
+  const contactData = initialContactData
 
   // Evitar mostrar el footer en las rutas de admin o panel privado para que no cause scroll en el dashboard
   if (pathname?.startsWith('/admin') || pathname?.startsWith('/panel-privado')) {
@@ -67,11 +48,11 @@ export default function Footer() {
         <div className="md:col-span-3 space-y-6">
           <h3 className="font-extrabold text-white tracking-widest uppercase text-xs opacity-50">Explorar</h3>
           <ul className="space-y-4">
-            <li><Link href="/nosotros" className="text-slate-300 hover:text-white hover:translate-x-1 inline-block transition-all font-medium">Nuestra Historia</Link></li>
-            <li><Link href="/directorio" className="text-slate-300 hover:text-white hover:translate-x-1 inline-block transition-all font-medium">Directorio Oficial</Link></li>
-            <li><Link href="/noticias" className="text-slate-300 hover:text-white hover:translate-x-1 inline-block transition-all font-medium">Sala de Prensa</Link></li>
-            <li><Link href="/eventos" className="text-slate-300 hover:text-white hover:translate-x-1 inline-block transition-all font-medium">Agenda y Eventos</Link></li>
-            <li><Link href="/contacto" className="text-slate-300 hover:text-white hover:translate-x-1 inline-block transition-all font-medium">Contáctanos</Link></li>
+            <li><Link href="/nosotros" prefetch={false} className="text-slate-300 hover:text-white hover:translate-x-1 inline-block transition-all font-medium">Nuestra Historia</Link></li>
+            <li><Link href="/directorio" prefetch={false} className="text-slate-300 hover:text-white hover:translate-x-1 inline-block transition-all font-medium">Directorio Oficial</Link></li>
+            <li><Link href="/noticias" prefetch={false} className="text-slate-300 hover:text-white hover:translate-x-1 inline-block transition-all font-medium">Sala de Prensa</Link></li>
+            <li><Link href="/eventos" prefetch={false} className="text-slate-300 hover:text-white hover:translate-x-1 inline-block transition-all font-medium">Agenda y Eventos</Link></li>
+            <li><Link href="/contacto" prefetch={false} className="text-slate-300 hover:text-white hover:translate-x-1 inline-block transition-all font-medium">Contáctanos</Link></li>
           </ul>
         </div>
 
@@ -114,8 +95,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-8 mt-20 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 text-sm font-medium text-slate-400">
         <p>© {new Date().getFullYear()} Fedeindustria Aragua. Todos los derechos reservados.</p>
         <div className="flex gap-6 items-center">
-          <Link href="#" className="hover:text-white transition-colors">Términos de Servicio</Link>
-          <Link href="#" className="hover:text-white transition-colors">Privacidad</Link>
+          <Link href="#" prefetch={false} className="hover:text-white transition-colors">Términos de Servicio</Link>
+          <Link href="#" prefetch={false} className="hover:text-white transition-colors">Privacidad</Link>
         </div>
       </div>
     </footer>

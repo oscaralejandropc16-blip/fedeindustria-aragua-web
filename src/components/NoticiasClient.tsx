@@ -117,6 +117,7 @@ export default function NoticiasClient({ noticias = [] }: NoticiasClientProps) {
         <div className="mb-10">
           <Link 
             href="/" 
+            prefetch={false}
             className="inline-flex items-center gap-2 text-slate-500 hover:text-[#002b7f] font-bold mb-6 transition-colors group"
           >
             <ArrowLeftIcon className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> Volver al Inicio
@@ -250,6 +251,7 @@ export default function NoticiasClient({ noticias = [] }: NoticiasClientProps) {
                     <div className="mt-auto pt-4 border-t border-slate-50">
                       <Link
                         href={`/noticias/${noticia.id}`}
+                        prefetch={false}
                         className="inline-flex items-center gap-2 text-[#002b7f] font-bold hover:text-blue-900 transition-colors text-sm group/btn"
                       >
                         Leer artículo completo

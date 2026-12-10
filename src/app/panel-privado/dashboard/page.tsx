@@ -268,6 +268,21 @@ export default function Dashboard() {
     checkSession()
   }, [router])
 
+  const triggerRevalidate = async (
+    scope: 'home' | 'empresas' | 'eventos' | 'noticias' | 'aliados' | 'directiva' | 'identidad' | 'all',
+    id?: number | string
+  ) => {
+    try {
+      await fetch('/api/revalidate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ scope, id }),
+      })
+    } catch {
+      // No bloquear la UI del panel si falla la revalidación en segundo plano
+    }
+  }
+
   const handleLogout = async () => {
     const supabase = createClient()
     await supabase.auth.signOut()
@@ -279,7 +294,19 @@ export default function Dashboard() {
     const supabase = createClient()
     const { error } = await supabase.from(tabla).delete().eq('id', id)
     if (error) alert('Error eliminando: ' + error.message)
-    else fetchData() // refrescar listas
+    else {
+      const scopeMap: Record<string, 'empresas' | 'eventos' | 'noticias' | 'aliados' | 'directiva'> = {
+        empresas_afiliadas: 'empresas',
+        eventos: 'eventos',
+        noticias: 'noticias',
+        aliados: 'aliados',
+        junta_directiva: 'directiva',
+      }
+      if (scopeMap[tabla]) {
+        await triggerRevalidate(scopeMap[tabla], tabla === 'noticias' ? id : undefined)
+      }
+      fetchData() // refrescar listas
+    }
   }
 
   const scrollToForm = (formId: string) => {
@@ -379,7 +406,7 @@ export default function Dashboard() {
 
       const { error: uploadError } = await supabase.storage
         .from('media_institucional')
-        .upload(filePath, file, { cacheControl: '3600', upsert: false })
+        .upload(filePath, file, { cacheControl: '31536000', upsert: false })
 
       if (uploadError) {
         setMsg(`❌ Error subiendo imagen: ${uploadError.message}`)
@@ -423,6 +450,7 @@ export default function Dashboard() {
       setEditingEmpresaId(null)
       setShowFormEmpresa(false)
       if (fileInputRef.current) fileInputRef.current.value = ''
+      await triggerRevalidate('empresas')
       fetchData()
     }
     
@@ -442,7 +470,7 @@ export default function Dashboard() {
       const fileExt = fileEvento.name.split('.').pop()
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`
       const filePath = `eventos/${fileName}`
-      const { error: uploadError } = await supabase.storage.from('media_institucional').upload(filePath, fileEvento)
+      const { error: uploadError } = await supabase.storage.from('media_institucional').upload(filePath, fileEvento, { cacheControl: '31536000', upsert: false })
       if (uploadError) {
         setMsgEvento(`❌ Error subiendo imagen: ${uploadError.message}`)
         setLoading(false)
@@ -486,6 +514,7 @@ export default function Dashboard() {
       if (fileEventoRef.current) fileEventoRef.current.value = ''
       setEditingEventoId(null)
       setShowFormEvento(false)
+      await triggerRevalidate('eventos')
       fetchData()
     }
     setLoading(false)
@@ -505,7 +534,7 @@ export default function Dashboard() {
       const fileExt = fileNoticia.name.split('.').pop()
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`
       const filePath = `noticias/${fileName}`
-      const { error: uploadError } = await supabase.storage.from('media_institucional').upload(filePath, fileNoticia)
+      const { error: uploadError } = await supabase.storage.from('media_institucional').upload(filePath, fileNoticia, { cacheControl: '31536000', upsert: false })
       if (uploadError) {
         setMsgNoticia(`❌ Error subiendo imagen: ${uploadError.message}`)
         setLoading(false)
@@ -522,7 +551,7 @@ export default function Dashboard() {
         const fileName = `${Date.now()}-gal-${i}-${Math.random().toString(36).substring(2)}.${fileExt}`
         const filePath = `noticias/galeria/${fileName}`
         
-        const { error: uploadError } = await supabase.storage.from('media_institucional').upload(filePath, file)
+        const { error: uploadError } = await supabase.storage.from('media_institucional').upload(filePath, file, { cacheControl: '31536000', upsert: false })
         if (!uploadError) {
           const url = supabase.storage.from('media_institucional').getPublicUrl(filePath).data.publicUrl
           galeria_urls.push(url)
@@ -571,6 +600,7 @@ export default function Dashboard() {
       setShowFormNoticia(false)
       if (fileNoticiaRef.current) fileNoticiaRef.current.value = ''
       if (galeriaNoticiaRef.current) galeriaNoticiaRef.current.value = ''
+      await triggerRevalidate('noticias', editingNoticiaId || undefined)
       fetchData()
     }
     setLoading(false); setUploadStatus('')
@@ -590,7 +620,7 @@ export default function Dashboard() {
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`
       const filePath = `aliados/${fileName}`
 
-      const { error: uploadError } = await supabase.storage.from('media_institucional').upload(filePath, fileAliado)
+      const { error: uploadError } = await supabase.storage.from('media_institucional').upload(filePath, fileAliado, { cacheControl: '31536000', upsert: false })
       if (uploadError) { setMsgAliado(`❌ Error: ${uploadError.message}`); setLoading(false); return }
 
       logo_url = supabase.storage.from('media_institucional').getPublicUrl(filePath).data.publicUrl
@@ -620,6 +650,7 @@ export default function Dashboard() {
       setEditingAliadoId(null)
       setShowFormAliado(false)
       if (fileAliadoRef.current) fileAliadoRef.current.value = ''
+      await triggerRevalidate('aliados')
       fetchData()
     }
     setLoading(false); setUploadStatus('')
@@ -638,7 +669,7 @@ export default function Dashboard() {
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`
       const filePath = `directiva/${fileName}`
 
-      const { error: uploadError } = await supabase.storage.from('media_institucional').upload(filePath, fileDirectiva)
+      const { error: uploadError } = await supabase.storage.from('media_institucional').upload(filePath, fileDirectiva, { cacheControl: '31536000', upsert: false })
       if (uploadError) { setMsgDirectiva(`❌ Error: ${uploadError.message}`); setLoading(false); return }
 
       imagen_url = supabase.storage.from('media_institucional').getPublicUrl(filePath).data.publicUrl
@@ -668,6 +699,7 @@ export default function Dashboard() {
       setEditingDirectivaId(null)
       setShowFormDirectiva(false)
       if (fileDirectivaRef.current) fileDirectivaRef.current.value = ''
+      await triggerRevalidate('directiva')
       fetchData()
     }
     setLoading(false); setUploadStatus('')
@@ -684,7 +716,7 @@ export default function Dashboard() {
       setUploadStatus('Subiendo video (esto puede tardar)...')
       const fileExt = fileHomeVideo.name.split('.').pop()
       const fileName = `home-bg-${Date.now()}.${fileExt}`
-      const { error: uploadError } = await supabase.storage.from('media_institucional').upload(`videos/${fileName}`, fileHomeVideo)
+      const { error: uploadError } = await supabase.storage.from('media_institucional').upload(`videos/${fileName}`, fileHomeVideo, { cacheControl: '31536000', upsert: false })
       if (uploadError) { setMsg('❌ Error subiendo video.'); setLoading(false); return }
       finalVideoUrl = supabase.storage.from('media_institucional').getPublicUrl(`videos/${fileName}`).data.publicUrl
       setHomeVideoUrl(finalVideoUrl)
@@ -694,7 +726,7 @@ export default function Dashboard() {
       setUploadStatus('Subiendo logo...')
       const fileExt = fileHomeLogo.name.split('.').pop()
       const fileName = `home-logo-${Date.now()}.${fileExt}`
-      const { error: uploadError } = await supabase.storage.from('media_institucional').upload(`imagenes/${fileName}`, fileHomeLogo)
+      const { error: uploadError } = await supabase.storage.from('media_institucional').upload(`imagenes/${fileName}`, fileHomeLogo, { cacheControl: '31536000', upsert: false })
       if (uploadError) { setMsg('❌ Error subiendo logo.'); setLoading(false); return }
       finalLogoUrl = supabase.storage.from('media_institucional').getPublicUrl(`imagenes/${fileName}`).data.publicUrl
       setHomeLogoUrl(finalLogoUrl)
@@ -728,6 +760,7 @@ export default function Dashboard() {
       setFileHomeVideo(null);
       if (fileHomeLogoRef.current) fileHomeLogoRef.current.value = ''; 
       setFileHomeLogo(null);
+      await triggerRevalidate('home');
     }
     setLoading(false); setUploadStatus('')
   }
@@ -754,6 +787,7 @@ export default function Dashboard() {
       }
     } else {
       setMsgIdentidad('✅ Misión y Visión actualizadas exitosamente en el portal.')
+      await triggerRevalidate('identidad')
     }
     setSavingIdentidad(false)
   }
@@ -795,6 +829,7 @@ export default function Dashboard() {
     const supabase = createClient()
     const updates = updatedArray.map(item => supabase.from(tabla).update({ orden: item.orden }).eq('id', item.id))
     await Promise.all(updates)
+    await triggerRevalidate(tipo)
   }
 
   if (!isAuthenticated) return (
