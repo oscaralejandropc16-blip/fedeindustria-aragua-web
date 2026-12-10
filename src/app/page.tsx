@@ -1,7 +1,6 @@
 import { createPublicClient } from '@/utils/supabase/public'
 import { getCachedSiteConfig } from '@/lib/site-data'
 import HomeClient from '@/components/HomeClient'
-import type { InstagramPreviewPost } from '@/components/InstagramSection'
 
 // Revalidación estática cada 12 horas (y bajo demanda al editar en el panel)
 export const revalidate = 43200
@@ -24,7 +23,6 @@ export default async function Home() {
         eventos={[]}
         noticias={[]}
         aliadosLogos={['/logo.png']}
-        instagramPosts={[]}
       />
     )
   }
@@ -34,7 +32,6 @@ export default async function Home() {
     { data: eventos },
     { data: noticias },
     { data: aliados },
-    { data: instagramPosts },
   ] = await Promise.all([
     supabase
       .from('empresas_afiliadas')
@@ -61,14 +58,6 @@ export default async function Home() {
       .order('orden', { ascending: true })
       .order('id', { ascending: false })
       .limit(10),
-    supabase
-      .from('eventos')
-      .select('id, titulo, fecha, imagen_url, link_detalles')
-      .ilike('link_detalles', '%instagram.com%')
-      .not('imagen_url', 'is', null)
-      .order('orden', { ascending: true })
-      .order('fecha', { ascending: false })
-      .limit(4),
   ])
 
   const aliadosLogos =
@@ -81,7 +70,6 @@ export default async function Home() {
       eventos={eventos || []}
       noticias={noticias || []}
       aliadosLogos={aliadosLogos}
-      instagramPosts={(instagramPosts as InstagramPreviewPost[]) || []}
     />
   )
 }
