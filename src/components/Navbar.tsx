@@ -4,6 +4,7 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { createClient } from "@/utils/supabase/client"
+import BrandLogo from "@/components/BrandLogo"
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -31,12 +32,12 @@ export default function Navbar() {
       <header className="w-full max-w-7xl bg-white/70 backdrop-blur-xl border border-white/40 shadow-[0_8px_30px_rgb(0,0,0,0.04)] rounded-3xl min-h-[6rem] px-4 md:px-8 py-4 flex flex-col justify-center pointer-events-auto transition-all">
         
         <div className="flex items-center justify-between w-full h-full">
-          {/* Logo Oficial Extra Grande */}
+          {/* Logo Oficial Extra Grande (Edición Navideña) */}
           <Link href="/" className="flex items-center group" onClick={() => setIsMobileMenuOpen(false)}>
-            <img 
-              src={logoUrl} 
-              alt="Fedeindustria Aragua" 
-              className="w-40 md:w-64 h-auto object-contain mix-blend-multiply transition-transform duration-500 max-h-24" 
+            <BrandLogo
+              src={logoUrl}
+              alt="Fedeindustria Aragua"
+              imgClassName="w-40 md:w-64 h-auto object-contain mix-blend-multiply transition-transform duration-500 max-h-24"
             />
             {/* Fallback Textual por si falla la imagen */}
             <div className="hidden flex-col justify-center">

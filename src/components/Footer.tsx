@@ -5,6 +5,7 @@ import Link from "next/link"
 import { MapPinIcon, PhoneIcon, MailIcon } from "lucide-react"
 import { usePathname } from "next/navigation"
 import { createClient } from "@/utils/supabase/client"
+import BrandLogo from "@/components/BrandLogo"
 
 export default function Footer() {
   const [logoUrl, setLogoUrl] = useState("/logo.png")
@@ -51,8 +52,12 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-12 gap-16 relative z-10">
         
         <div className="md:col-span-5 space-y-8">
-          <div className="bg-white p-4 rounded-2xl inline-block shadow-xl shadow-black/20">
-            <img src={logoUrl} alt="Logo Fedeindustria" className="h-20 w-auto object-contain" />
+          <div className="bg-white p-4 rounded-2xl inline-block shadow-xl shadow-black/20 group">
+            <BrandLogo
+              src={logoUrl}
+              alt="Logo Fedeindustria"
+              imgClassName="h-20 w-auto object-contain"
+            />
           </div>
           <p className="text-slate-400 text-base leading-relaxed max-w-md font-medium">
             La cúpula empresarial del centro del país. Fomentamos el desarrollo integral de la pequeña y mediana industria en Aragua con innovación y excelencia.
