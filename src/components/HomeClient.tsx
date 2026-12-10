@@ -1,13 +1,27 @@
 "use client"
 
-import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRightIcon, BuildingIcon, ChevronRightIcon, NewspaperIcon, CalendarIcon, TrendingUpIcon, ShieldCheckIcon } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { Badge } from '@/components/ui/badge'
+import InstagramSection, { type InstagramPreviewPost } from '@/components/InstagramSection'
 
-export default function HomeClient({ configHome, empresas, eventos, noticias, aliadosLogos }: any) {
+export default function HomeClient({
+  configHome,
+  empresas,
+  eventos,
+  noticias,
+  aliadosLogos,
+  instagramPosts = [],
+}: {
+  configHome: { titulo: string; subtitulo: string; video_url: string }
+  empresas: any[]
+  eventos: any[]
+  noticias: any[]
+  aliadosLogos: string[]
+  instagramPosts?: InstagramPreviewPost[]
+}) {
   return (
     <div className="w-full bg-slate-50">
       
@@ -356,6 +370,9 @@ export default function HomeClient({ configHome, empresas, eventos, noticias, al
           </div>
         </div>
       </section>
+
+      {/* SÍGUENOS EN INSTAGRAM */}
+      <InstagramSection posts={instagramPosts} />
     </div>
   )
 }
