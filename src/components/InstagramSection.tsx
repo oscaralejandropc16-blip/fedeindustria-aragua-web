@@ -1,7 +1,8 @@
 "use client"
 
 import Image from 'next/image'
-import { ArrowUpRightIcon } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowUpRightIcon, ArrowRightIcon, SparklesIcon, CalendarIcon, MapPinIcon } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 export interface InstagramPreviewPost {
@@ -52,120 +53,194 @@ export default function InstagramSection({ posts = [] }: { posts: InstagramPrevi
   }
 
   return (
-    <section className="py-24 bg-slate-50 relative overflow-hidden border-t border-slate-200/70">
-      {/* Sutil iluminación ambiental */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-pink-500/5 rounded-full blur-[110px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-[110px] pointer-events-none" />
+    <section className="py-24 sm:py-28 bg-white relative overflow-hidden border-t border-slate-100">
+      {/* Fondo arquitectónico sutil acorde al portal */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_40%,#000_65%,transparent_100%)] opacity-70" />
+        <div className="absolute -top-24 right-0 w-[420px] h-[420px] bg-blue-500/5 rounded-full blur-[120px]" />
+        <div className="absolute -bottom-24 left-0 w-[420px] h-[420px] bg-cyan-500/5 rounded-full blur-[120px]" />
+      </div>
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10 space-y-12">
-        {/* Tarjeta de Cabecera / Perfil Oficial */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-            {/* Avatar con aro degradado estilo Instagram */}
-            <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-[3px] bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] shadow-md shrink-0">
-              <div className="w-full h-full bg-white rounded-[13px] flex items-center justify-center p-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/icon.png"
-                  alt="Fedeindustria Aragua en Instagram"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-            </div>
+      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Columna Izquierda (5 cols): Tarjeta Insignia del Perfil Oficial */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-5 lg:sticky lg:top-28"
+          >
+            <div className="relative rounded-[2rem] bg-[#020817] text-white p-8 sm:p-10 shadow-2xl shadow-slate-900/15 border border-slate-800/80 overflow-hidden">
+              {/* Aurora sutil de marca */}
+              <div className="absolute -top-20 -right-20 w-64 h-64 bg-gradient-to-br from-blue-600/25 via-cyan-500/15 to-transparent blur-3xl rounded-full pointer-events-none" />
+              <div className="absolute -bottom-24 -left-16 w-56 h-56 bg-gradient-to-tr from-[#002b7f]/40 to-transparent blur-3xl rounded-full pointer-events-none" />
 
-            <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-50 border border-pink-100 text-pink-700 text-xs font-bold uppercase tracking-wider">
-                <InstagramIcon className="w-3.5 h-3.5" />
-                Comunidad Digital
-              </div>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
-                Síguenos en Instagram
-              </h2>
-              <p className="text-sm sm:text-base text-slate-500 font-medium max-w-xl">
-                <span className="font-bold text-[#002b7f]">@fedeindustriaragua</span> · Cobertura de eventos, encuentros gremiales y actividad empresarial en Aragua.
-              </p>
-            </div>
-          </div>
-
-          {/* Botones Sociales */}
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <a
-              href="https://www.instagram.com/fedeindustriaragua/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] px-6 py-3 rounded-full bg-gradient-to-r from-[#f58529] via-[#dd2a7b] to-[#8134af] hover:brightness-110 text-white font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-pink-500/20 hover:-translate-y-0.5 transition-all cursor-pointer"
-            >
-              <InstagramIcon className="w-4 h-4" />
-              <span>Seguir a @fedeindustriaragua</span>
-              <ArrowUpRightIcon className="w-4 h-4" />
-            </a>
-
-            <a
-              href="https://www.tiktok.com/@fedeindustriaragua"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Seguir a Fedeindustria Aragua en TikTok"
-              className="min-h-[44px] px-5 py-3 rounded-full bg-slate-100 hover:bg-slate-200/80 text-slate-700 hover:text-slate-900 border border-slate-200 font-bold text-sm inline-flex items-center gap-2 transition-colors cursor-pointer"
-            >
-              <TikTokIcon className="w-4 h-4" />
-              <span>TikTok</span>
-            </a>
-          </div>
-        </motion.div>
-
-        {/* Cuadrícula de Preview (4 tarjetas cuadradas estilo feed) */}
-        {posts.length > 0 && (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {posts.map((post, index) => (
-              <motion.a
-                key={post.id}
-                href={post.link_detalles}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Ver publicación en Instagram: ${post.titulo}`}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.08 }}
-                className="group relative aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-900 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer block"
-              >
-                <Image
-                  src={post.imagen_url}
-                  alt={post.titulo}
-                  fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-                />
-
-                {/* Badge discreto de Instagram en la esquina superior */}
-                <div className="absolute top-3 right-3 z-20 w-8 h-8 rounded-xl bg-slate-950/60 backdrop-blur-md border border-white/15 text-white flex items-center justify-center shadow-sm">
-                  <InstagramIcon className="w-4 h-4" />
+              <div className="relative z-10 space-y-7">
+                {/* Identidad tipo perfil social */}
+                <div className="flex items-center gap-4">
+                  <div className="w-16 h-16 rounded-2xl p-[2.5px] bg-gradient-to-tr from-amber-400 via-rose-500 to-indigo-500 shadow-lg shrink-0">
+                    <div className="w-full h-full bg-white rounded-[13.5px] p-2 flex items-center justify-center">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/icon.png"
+                        alt="Fedeindustria Aragua"
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-cyan-300 text-[11px] font-bold uppercase tracking-widest mb-1.5">
+                      <SparklesIcon className="w-3 h-3" />
+                      Comunidad Oficial
+                    </div>
+                    <p className="text-lg font-extrabold text-white tracking-tight truncate">
+                      @fedeindustriaragua
+                    </p>
+                    <p className="text-xs font-medium text-slate-400 flex items-center gap-1">
+                      <MapPinIcon className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                      Maracay, Estado Aragua
+                    </p>
+                  </div>
                 </div>
 
-                {/* Overlay al pasar el cursor en escritorio */}
-                <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-5">
-                  {post.fecha && (
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-pink-300 mb-1">
-                      {formatShortDate(post.fecha)}
+                {/* Titular editorial */}
+                <div className="space-y-3">
+                  <h2 className="text-3xl sm:text-4xl font-black tracking-tight leading-[1.12] text-white">
+                    Síguenos en{' '}
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-300 to-white">
+                      Instagram
                     </span>
-                  )}
-                  <p className="text-white font-bold text-xs sm:text-sm line-clamp-2 leading-snug mb-2">
-                    {post.titulo}
+                  </h2>
+                  <p className="text-slate-300/90 text-base leading-relaxed font-normal">
+                    Explora nuestra actividad diaria: congresos, jornadas de formación, ruedas de negocios y alianzas que impulsan el motor productivo regional.
                   </p>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-white/90">
-                    Ver en Instagram <ArrowUpRightIcon className="w-3.5 h-3.5" />
-                  </span>
                 </div>
-              </motion.a>
-            ))}
+
+                {/* Pilares visuales discretos */}
+                <div className="grid grid-cols-3 gap-2.5 pt-1">
+                  <div className="rounded-2xl bg-white/[0.04] border border-white/10 px-3 py-3 text-center">
+                    <div className="text-xs font-extrabold text-white">Eventos</div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">Cobertura</div>
+                  </div>
+                  <div className="rounded-2xl bg-white/[0.04] border border-white/10 px-3 py-3 text-center">
+                    <div className="text-xs font-extrabold text-white">Formación</div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">Talleres & IA</div>
+                  </div>
+                  <div className="rounded-2xl bg-white/[0.04] border border-white/10 px-3 py-3 text-center">
+                    <div className="text-xs font-extrabold text-white">Gremio</div>
+                    <div className="text-[11px] text-slate-400 mt-0.5">Alianzas</div>
+                  </div>
+                </div>
+
+                {/* Acciones Sociales */}
+                <div className="space-y-3 pt-1">
+                  <a
+                    href="https://www.instagram.com/fedeindustriaragua/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full min-h-[48px] px-6 py-3.5 rounded-2xl bg-white hover:bg-blue-50 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-xl shadow-black/25 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                  >
+                    <InstagramIcon className="w-4 h-4 text-rose-600" />
+                    <span>Seguir a @fedeindustriaragua</span>
+                    <ArrowUpRightIcon className="w-4 h-4 text-slate-500" />
+                  </a>
+
+                  <div className="flex items-center gap-3">
+                    <a
+                      href="https://www.tiktok.com/@fedeindustriaragua"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Seguir a Fedeindustria Aragua en TikTok"
+                      className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 hover:text-white font-bold text-xs inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    >
+                      <TikTokIcon className="w-3.5 h-3.5" />
+                      <span>TikTok</span>
+                    </a>
+
+                    <Link
+                      href="/eventos"
+                      prefetch={false}
+                      className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-cyan-300 hover:text-cyan-200 font-bold text-xs inline-flex items-center justify-center gap-1.5 transition-colors"
+                    >
+                      <span>Ver Agenda</span>
+                      <ArrowRightIcon className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Columna Derecha (7 cols): Cuadrícula 2x2 tipo Feed de Instagram sin recortes */}
+          <div className="lg:col-span-7">
+            {posts.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+                {posts.map((post, index) => (
+                  <motion.a
+                    key={post.id}
+                    href={post.link_detalles}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Abrir publicación en Instagram: ${post.titulo}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: index * 0.08 }}
+                    className="group bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-[#002b7f]/25 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col cursor-pointer"
+                  >
+                    {/* Marco de imagen sin recortes (fondo difuminado adaptativo + flyer completo) */}
+                    <div className="relative aspect-square w-full overflow-hidden bg-white">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={post.imagen_url}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover blur-2xl scale-125 opacity-80 pointer-events-none"
+                      />
+                      <div className="relative z-10 w-full h-full p-2.5">
+                        <div className="relative w-full h-full rounded-2xl overflow-hidden">
+                          <Image
+                            src={post.imagen_url}
+                            alt={post.titulo}
+                            fill
+                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 350px"
+                            className="object-contain group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Insignia sutil de Instagram */}
+                      <div className="absolute top-4 right-4 z-20 w-8 h-8 rounded-xl bg-slate-950/65 backdrop-blur-md border border-white/20 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <InstagramIcon className="w-4 h-4" />
+                      </div>
+                    </div>
+
+                    {/* Pie editorial limpio (nunca tapa el flyer) */}
+                    <div className="p-4 sm:p-5 bg-white border-t border-slate-100 flex flex-col gap-2 flex-1">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        {post.fecha ? (
+                          <span className="inline-flex items-center gap-1.5 font-bold text-[#002b7f] bg-blue-50 px-2.5 py-1 rounded-full">
+                            <CalendarIcon className="w-3 h-3" />
+                            {formatShortDate(post.fecha)}
+                          </span>
+                        ) : (
+                          <span />
+                        )}
+                        <span className="inline-flex items-center gap-1 font-bold text-slate-400 group-hover:text-[#002b7f] transition-colors">
+                          Ver post <ArrowUpRightIcon className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                      <h3 className="text-sm font-bold text-slate-800 group-hover:text-[#002b7f] transition-colors line-clamp-2 leading-snug">
+                        {post.titulo}
+                      </h3>
+                    </div>
+                  </motion.a>
+                ))}
+              </div>
+            )}
           </div>
-        )}
+        </div>
       </div>
     </section>
   )
